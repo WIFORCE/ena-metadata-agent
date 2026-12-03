@@ -1,59 +1,93 @@
-# This template YAML is meant to describe datasets. 
-# How many yml? project, data, samples, etc.
-# If one project, then multiple datasets and application types
-# versioning the YAML or keeping all datasets in one file
+# Project description, following the WIFORCE project-template (field guide: dataset_description.txt).
+# This repository holds software; the datasets below are the public ENA projects it was tested on.
 project:
-  date_created: "2024-06-01"
-  description: "This is an example dataset description."
-  github_url: ""
-  id: "Example_Dataset"
-  owner: "John Doe"
-  github_username: "johndoe"
-  team: "Example_Team"
-  title: "Example Dataset for Genomics"
-  type: 
+  date_created: "2026-12-03"
+  description: >-
+    Agents using a local (offline) LLM, through Ollama or an OpenAI-compatible server, that
+    download the XML of an ENA project and all its samples, experiments and runs, and write one
+    standardised line per sample: the accessions, every XML field, and experimental variables
+    (genotype, treatment, time point, temperature, ...) extracted from the free text, with
+    provenance, flags, a design summary and a list of values for a person to check. Includes a
+    desktop GUI (Windows/macOS/Linux) and a command line.
+  github_url: "https://github.com/WIFORCE/ena-metadata-agent"
+  id: "ena-metadata-agent"
+  owner: ""  # TODO: your name, formatted as "Firstname Lastname"
+  github_username: "lpotgieter"
+  team: "data-and-computation-support-centre"
+  title: "Standardised ENA sample metadata with a local LLM"
+  type:
     domain: "Genomics"
-    application: "Gene expression analysis"
-  zenodo_doi: "10.5281/zenodo.1234567"
+    application: "Metadata curation of ENA sequencing projects"
+  zenodo_doi: ""
 data:
-  -dataset:
-    raw :
-      embargo: "2024-12-31"
-      ENA_accession: "PRJEB12345"
-      license: "CC-BY-SA-4.0"
-      size: "10GB"
-      type: "tabular"
-      version: "1.0"
-    results:
-      embargo: "2024-12-31"
-      ENA_accession: "PRJEB12345"
-      license: "CC-BY-SA-4.0"
-      methods: "Data processed using standard RNA-seq pipeline."
-      size: "5GB"
-      type: "tabular"
-      version: "1.0"
-samples:
-  - id: "sample1"
-    description: "This is the first sample."
-    data_file: "sample1.csv"
-    format: "csv"
-  - id: "sample2"
-    description: "This is the second sample."
-    data_file: "sample2.csv"
-    format: "csv"
-organims:
-  - taxonomy_id: 3329
-    scientific_name: "Picea abies"
-    common_name: "Norway spruce"
-    version: "2.0"
+  - dataset:
+      raw:
+        embargo: "2022-04-20"
+        ENA_accession: "PRJEB26894"
+        license: ""
+        size: ""
+        type: "ENA XML metadata (test dataset: Arabidopsis short-term cold stress)"
+        version: ""
+      results:
+        embargo: ""
+        license: ""
+        methods: "Per-sample metadata table produced by this tool; scored against src/python/eval/gold/PRJEB26894.tsv"
+        size: ""
+        type: "tabular"
+        version: ""
+  - dataset:
+      raw:
+        embargo: "2022-04-20"
+        ENA_accession: "PRJEB47885"
+        license: ""
+        size: ""
+        type: "ENA XML metadata (test dataset: GUN1 seedling de-etiolation)"
+        version: ""
+      results:
+        embargo: ""
+        license: ""
+        methods: "Per-sample metadata table produced by this tool; scored against src/python/eval/gold/PRJEB47885.tsv"
+        size: ""
+        type: "tabular"
+        version: ""
+  - dataset:
+      raw:
+        embargo: "2026-08-17"
+        ENA_accession: "PRJEB104117"
+        license: ""
+        size: ""
+        type: "ENA XML metadata (test dataset: Arabidopsis root cold stress, two ecotypes)"
+        version: ""
+      results:
+        embargo: ""
+        license: ""
+        methods: "Per-sample metadata table produced by this tool; scored against src/python/eval/gold/PRJEB104117.tsv"
+        size: ""
+        type: "tabular"
+        version: ""
+samples: []  # the tool processes any ENA project; it has no samples of its own
+organims:  # (key spelled as in the template) organisms in the test datasets
+  - taxonomy_id: 3702
+    scientific_name: "Arabidopsis thaliana"
+    common_name: "thale cress"
+    version: ""
 keywords:
-  - "genomics"
-  - "gene expression"
-  - "spruce"
-  - "FT1"
-version: 
-  data: "1.0"
-  results: "1.0"
+  - "ENA"
+  - "European Nucleotide Archive"
+  - "metadata"
+  - "metadata curation"
+  - "BioSample"
+  - "sample annotation"
+  - "FAIR data"
+  - "LLM"
+  - "local LLM"
+  - "Ollama"
+  - "agents"
+  - "RNA-seq"
+  - "Arabidopsis"
+version:
+  data: ""
+  results: ""
   pipeline:
-    type: "nextflow"
-    version: "1.0"
+    type: "python"
+    version: "0.1.0"

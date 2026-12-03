@@ -1,11 +1,16 @@
 [workspace]
-authors = ["nicolasDelhomme <nicolas.delhomme@umu.se>"]
+authors = ["lpotgieter"]
 channels = ["conda-forge"]
-name = "gh-repos-transfer"
-platforms = ["linux-64"]
+name = "ena-metadata-agent"
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
 version = "0.1.0"
 
 [tasks]
+pipeline = { cmd = "python -m ena_agent.pipeline", cwd = "src/python" }
+gui = { cmd = "python -m ena_agent.gui", cwd = "src/python" }
 
 [dependencies]
+python = ">=3.10"
+tk = "*"
+pypdf = "*"
 pyyaml = ">=6.0.3,<7"

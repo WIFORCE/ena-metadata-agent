@@ -1,0 +1,45 @@
+ENA Metadata Agent - quick start for Windows
+=============================================
+
+One-time setup
+--------------
+1. Install Python 3.10 or newer from https://www.python.org/downloads/
+   During setup tick "Add python.exe to PATH". (The standard installer already
+   includes everything the app needs.)
+2. Install Ollama for Windows from https://ollama.com/download
+3. Open a Command Prompt or PowerShell and download a model (about 6 GB):
+       ollama pull ministral-3:8b
+   If Ollama says the model needs a newer version, update Ollama first.
+   qwen3:8b (ollama pull qwen3:8b) also works well.
+   Any other Ollama model works too, as does LM Studio or another
+   OpenAI-compatible local server (choose "openai" as the backend in the app).
+4. Optional, only if you want to give the app papers as PDF files:
+       py -m pip install pypdf
+
+Every time
+----------
+1. Make sure Ollama is running (it normally starts with Windows; look for the
+   llama icon in the system tray).
+2. Unzip this folder anywhere and double-click  run_gui.bat
+   (if you downloaded the whole GitHub repository, it is in src\python)
+3. In the app: click "Check / refresh" to see your models, add a project
+   accession (e.g. PRJEB47885), optionally attach a paper, choose an output
+   folder and press Run.
+   For messy or complicated projects tick "Review the columns before
+   extracting": the app then shows the columns it plans to fill before the
+   slow step, so you can add missing ones (e.g. ecotype, treatment) first.
+4. When it finishes use "Results table", "To check" (the values a person
+   should look at, most important first), "Design summary" and "Folder".
+   To open the .tsv in Excel use Data -> From Text/CSV and choose UTF-8.
+
+The first run needs internet (to download the ENA records and the paper);
+the LLM itself runs entirely on your computer.
+
+Optional: a single .exe
+-----------------------
+Double-click build_exe.bat once (needs internet). It creates
+dist\ENA-Metadata-Agent.exe, which runs on PCs without Python. Windows may
+show a SmartScreen warning because it is unsigned: More info -> Run anyway.
+Ollama (or another local LLM server) is still needed.
+
+More detail: README.md

@@ -1,0 +1,20 @@
+# Answer key for PRJEB26894 (from sample titles/descriptions and project text).
+# Cells: alternatives separated by |. Empty alternative = blank output is also correct.
+# Numbers compare numerically. Strings compare case-insensitively.
+# Control treatment_temperature_c: blank or 23 (sampled before the shift) are both accepted.
+sample_accession	treatment	time_point_h	replicate	treatment_temperature_c	growth_temperature_c	light_umol_m2_s	photoperiod_h	ecotype	tissue
+SAMEA4680920	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	72	1	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680921	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	72	2	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680922	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	72	3	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680923	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	6	1	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680924	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	6	2	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680925	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	6	3	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680926	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	240	1	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680927	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	240	2	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680928	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	240	3	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680929	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	24	1	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680930	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	24	2	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680931	cold|5c|chilling|cold stress|cold_stress|low temperature|5 c	24	3	5	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680932	control|untreated|none|no cold|0	0	1	|23	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680933	control|untreated|none|no cold|0	0	2	|23	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves
+SAMEA4680934	control|untreated|none|no cold|0	0	3	|23	23	150	8	col-0|columbia-o|columbia-0|col-o|columbia	leaf|leaves

@@ -208,3 +208,10 @@ __marimo__/
 # pixi environments
 .pixi/*
 !.pixi/config.toml
+
+# ena-metadata-agent: run outputs and local build artefacts
+src/python/out/
+src/python/out*/
+src/python/compare/
+*.zip
+.DS_Store

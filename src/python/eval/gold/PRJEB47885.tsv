@@ -1,0 +1,22 @@
+# Answer key for PRJEB47885 (from sample descriptions, checked against PMC9324965).
+# light_treatment_h: hours of light AFTER 5 d dark growth (0 = dark-grown, title code D).
+# Durations with unit-dependent values accept both days and hours (3|72, 5|120).
+sample_accession	genotype	light_treatment_h	replicate	growth_temperature_c	light_umol_m2_s	stratification_temperature_c	stratification_duration	germination_light_h	dark_growth_duration	sucrose_percent
+SAMEA10258216	col-0|wild type|wt|col0|columbia-0	0	1	22	150	4	3|72	5	5|120	1
+SAMEA10258217	col-0|wild type|wt|col0|columbia-0	0	2	22	150	4	3|72	5	5|120	1
+SAMEA10258218	col-0|wild type|wt|col0|columbia-0	0	3	22	150	4	3|72	5	5|120	1
+SAMEA10258219	col-0|wild type|wt|col0|columbia-0	3	1	22	150	4	3|72	5	5|120	1
+SAMEA10258220	col-0|wild type|wt|col0|columbia-0	3	2	22	150	4	3|72	5	5|120	1
+SAMEA10258221	col-0|wild type|wt|col0|columbia-0	3	3	22	150	4	3|72	5	5|120	1
+SAMEA10258222	col-0|wild type|wt|col0|columbia-0	24	1	22	150	4	3|72	5	5|120	1
+SAMEA10258223	col-0|wild type|wt|col0|columbia-0	24	2	22	150	4	3|72	5	5|120	1
+SAMEA10258224	col-0|wild type|wt|col0|columbia-0	24	3	22	150	4	3|72	5	5|120	1
+SAMEA10258225	gun1-102|gun1	0	1	22	150	4	3|72	5	5|120	1
+SAMEA10258226	gun1-102|gun1	0	2	22	150	4	3|72	5	5|120	1
+SAMEA10258227	gun1-102|gun1	0	3	22	150	4	3|72	5	5|120	1
+SAMEA10258228	gun1-102|gun1	3	1	22	150	4	3|72	5	5|120	1
+SAMEA10258229	gun1-102|gun1	3	2	22	150	4	3|72	5	5|120	1
+SAMEA10258230	gun1-102|gun1	3	3	22	150	4	3|72	5	5|120	1
+SAMEA10258231	gun1-102|gun1	24	1	22	150	4	3|72	5	5|120	1
+SAMEA10258232	gun1-102|gun1	24	2	22	150	4	3|72	5	5|120	1
+SAMEA10258233	gun1-102|gun1	24	3	22	150	4	3|72	5	5|120	1
