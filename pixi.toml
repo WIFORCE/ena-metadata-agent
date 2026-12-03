@@ -1,0 +1,11 @@
+[workspace]
+authors = ["nicolasDelhomme <nicolas.delhomme@umu.se>"]
+channels = ["conda-forge"]
+name = "gh-repos-transfer"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+pyyaml = ">=6.0.3,<7"

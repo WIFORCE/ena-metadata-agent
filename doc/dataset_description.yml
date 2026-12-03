@@ -1,0 +1,59 @@
+# This template YAML is meant to describe datasets. 
+# How many yml? project, data, samples, etc.
+# If one project, then multiple datasets and application types
+# versioning the YAML or keeping all datasets in one file
+project:
+  date_created: "2024-06-01"
+  description: "This is an example dataset description."
+  github_url: ""
+  id: "Example_Dataset"
+  owner: "John Doe"
+  github_username: "johndoe"
+  team: "Example_Team"
+  title: "Example Dataset for Genomics"
+  type: 
+    domain: "Genomics"
+    application: "Gene expression analysis"
+  zenodo_doi: "10.5281/zenodo.1234567"
+data:
+  -dataset:
+    raw :
+      embargo: "2024-12-31"
+      ENA_accession: "PRJEB12345"
+      license: "CC-BY-SA-4.0"
+      size: "10GB"
+      type: "tabular"
+      version: "1.0"
+    results:
+      embargo: "2024-12-31"
+      ENA_accession: "PRJEB12345"
+      license: "CC-BY-SA-4.0"
+      methods: "Data processed using standard RNA-seq pipeline."
+      size: "5GB"
+      type: "tabular"
+      version: "1.0"
+samples:
+  - id: "sample1"
+    description: "This is the first sample."
+    data_file: "sample1.csv"
+    format: "csv"
+  - id: "sample2"
+    description: "This is the second sample."
+    data_file: "sample2.csv"
+    format: "csv"
+organims:
+  - taxonomy_id: 3329
+    scientific_name: "Picea abies"
+    common_name: "Norway spruce"
+    version: "2.0"
+keywords:
+  - "genomics"
+  - "gene expression"
+  - "spruce"
+  - "FT1"
+version: 
+  data: "1.0"
+  results: "1.0"
+  pipeline:
+    type: "nextflow"
+    version: "1.0"

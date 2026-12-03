@@ -1,0 +1,52 @@
+# This file describes the fields of the template YAML
+# It has six high level section: project, data, samples, organims, keywords, version
+project: describes the project
+  date_created: the date when the project was created in the format "YYYY-MM-DD"
+  description: a description of the project, can be verbose
+  github_url: the associated GH URL
+  id: the project short identifier it is important that it is both concise and informative, e.g. spruce_seasonal_wood. It should contain only alphanumeric characters and no space (use - or _ instead)
+  github_username: your github username
+  owner: your name (preferably formatted as Firstname Lastname)
+  team: the GitHub team this project should belong to
+  title: a concise description summarising your project
+  type: 
+    domain: The domain, one of "Environment_monitoring", "Field_trials", "Forestry", "Genomics", "Remote_sensing"
+    application: for example "Gene expression analysis"
+  zenodo_doi: if your project is public and has a DOI, then list it: e.g. "10.5281/zenodo.1234567"
+data: describe the data as a list of datasets
+  -dataset: a dataset has a raw and results section
+    raw: describes the raw data
+      embargo: embargo data in the format "YYYY-MM-DD". A date in the past assumes that the data is public
+      ENA_accession: The ENA (European Nucleotide Archive - https://www.ebi.ac.uk/ena/browser/home) accession in the form: "PRJEB12345"
+      license: The license the dataset is under, e.g. "CC-BY-SA-4.0"
+      size: The size of the dataset in the format "10GB". Use the suffix KB, MB, GB, TB, PB.
+      type: The type of data, _e.g._ tabular, fastq, etc.
+      version: The version of the dataset
+    results:
+      embargo: embargo data in the format "YYYY-MM-DD". A date in the past assumes that the data is public
+      license: The license the dataset is under, e.g. "CC-BY-SA-4.0"
+      methods: "A short description of the methods used for producing the results"
+      size: The size of the dataset in the format "10GB". Use the suffix KB, MB, GB, TB, PB.
+      type: The type of data, _e.g._ tabular, fastq, etc.
+      version: The version of the dataset
+samples: A list of samples' description
+  - id: short identifier that is both concise and informative. It should contain only alphanumeric characters and no space (use - or _ instead)
+    description: A description as verbose as possible of the sample
+    data_file: the name of the file
+    format: the format of the file
+organims: A list of organism used in the project
+  - taxonomy_id: The ID from the taxonomy database
+    scientific_name: its scientific_name
+    common_name: its common name
+    version: the version used for the analysis
+keywords: A list of keywords that can be used to search for the study. Both generic and specific. The merrier, the better.
+  - "genomics"
+  - "gene expression"
+  - "spruce"
+  - "FT1"
+version: A list of versions for the data, the results, the tools and pipeline used
+  data: "1.0"
+  results: "1.0"
+  pipeline:
+    type: "nextflow"
+    version: "1.0"
