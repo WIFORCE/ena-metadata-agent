@@ -11,7 +11,7 @@ project:
     desktop GUI (Windows/macOS/Linux) and a command line.
   github_url: "https://github.com/WIFORCE/ena-metadata-agent"
   id: "ena-metadata-agent"
-  owner: ""  # TODO: your name, formatted as "Firstname Lastname"
+  owner: "Lizel Potgieter" 
   github_username: "lpotgieter"
   team: "data-and-computation-support-centre"
   title: "Standardised ENA sample metadata with a local LLM"
