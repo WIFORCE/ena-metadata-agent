@@ -1,5 +1,5 @@
 # This file describes the fields of the template YAML
-# It has six high level section: project, data, samples, organims, keywords, version
+# It has six high level section: project, data, samples, organism, keywords, version
 project: describes the project
   date_created: the date when the project was created in the format "YYYY-MM-DD"
   description: a description of the project, can be verbose
@@ -34,7 +34,7 @@ samples: A list of samples' description
     description: A description as verbose as possible of the sample
     data_file: the name of the file
     format: the format of the file
-organims: A list of organism used in the project
+organism: A list of organism used in the project
   - taxonomy_id: The ID from the taxonomy database
     scientific_name: its scientific_name
     common_name: its common name
