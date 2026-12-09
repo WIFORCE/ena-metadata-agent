@@ -8,4 +8,5 @@ The ENA metadata agent. Run everything from this folder; see the top-level READM
 | `ena_gui.py` | GUI entry point, also used by `build_exe.bat` |
 | `run_gui.bat`, `build_exe.bat`, `START_HERE.txt` | Windows: start the GUI, build a single .exe, quick start |
 | `eval/` | answer keys (`eval/gold/`) and `score.py` |
+| `examples/projects.csv` | an example project list for `--list` / *Import list…* |
 | `instantiate_template_repos.py` | from the WIFORCE template: creates a repository from `doc/dataset_description.yml` |

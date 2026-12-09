@@ -1,0 +1,10 @@
+# Example project list for "Import list..." (GUI) or --list (command line).
+# One ENA project per line. Columns:
+#   accession   ENA project/study accession (required)
+#   paper       PMCID, PMID or DOI of the published paper; empty = search automatically; none = no paper
+#   paper_file  local PDF/text/JATS XML for a paper that is not (openly) online; relative to this file
+# Lines starting with # are ignored. Excel can open and save this file (comma or semicolon both work).
+accession,paper,paper_file
+PRJEB47885,PMC9324965,
+PRJEB26894,,
+PRJEB104117,none,

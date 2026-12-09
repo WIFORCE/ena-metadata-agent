@@ -25,6 +25,9 @@ Every time
 3. In the app: click "Check / refresh" to see your models, add a project
    accession (e.g. PRJEB47885), optionally attach a paper, choose an output
    folder and press Run.
+   Many projects: "Import list..." reads a CSV (one project per line:
+   accession, paper DOI/PMID/PMCID, local paper file). See
+   examples\projects.csv; you can make one in Excel and Save As CSV.
    For messy or complicated projects tick "Review the columns before
    extracting": the app then shows the columns it plans to fill before the
    slow step, so you can add missing ones (e.g. ecotype, treatment) first.

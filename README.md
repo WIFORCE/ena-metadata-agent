@@ -12,10 +12,11 @@ Set up from the [WIFORCE project-template](https://github.com/WIFORCE/project-te
 
 | Path | What |
 |---|---|
-| `src/python/` | the application: the `ena_agent` package, the GUI launcher (`ena_gui.py`), Windows scripts (`run_gui.bat`, `build_exe.bat`, `START_HERE.txt`), and `eval/` (answer keys and scoring) |
+| `src/python/` | the application: the `ena_agent` package, the GUI launcher (`ena_gui.py`), Windows scripts (`run_gui.bat`, `build_exe.bat`, `START_HERE.txt`), `examples/projects.csv` (an example project list), and `eval/` (answer keys and scoring) |
 | `doc/dataset_description.yml` | project metadata, following the template (field guide: `doc/dataset_description.txt`) |
 | `pixi.toml` | optional pixi environment (Python ≥3.10 + pypdf) |
-| `LICENSE` | CC-BY-NC-SA-4.0, the template's default |
+| `LICENSE` | PolyForm Noncommercial 1.0.0, for the code |
+| `LICENSE-docs` | CC-BY-NC-SA-4.0, for the documentation |
 
 **All commands below are run from `src/python/`**, and results go to `src/python/out/`, which git
 ignores:
@@ -60,6 +61,7 @@ python3 -m ena_agent.pipeline --help          # all options
 
 | Option | What it does |
 |---|---|
+| `--list projects.csv` | run every project in a list file (below) instead of one accession |
 | `--model ministral-3:8b` | model for extraction (default `ministral-3:8b`; any Ollama model works) |
 | `--schema-model qwen3:14b` | a different model just for the schema step (and coverage check) |
 | `--out results` | output folder (default `out`) |
@@ -72,10 +74,10 @@ python3 -m ena_agent.pipeline --help          # all options
 | `--review-schema` | stop after choosing the columns so you can review `schema.json` (see below) |
 | `--backend openai --llm-url http://localhost:1234` | LM Studio / llama.cpp / vLLM instead of Ollama |
 
-Several projects:
+Several projects: put them in a list (see [Project lists](#project-lists-one-project-per-line)):
 
 ```bash
-for p in PRJEB26894 PRJEB47885; do python3 -m ena_agent.pipeline "$p" --model ministral-3:8b; done
+python3 -m ena_agent.pipeline --list projects.csv --model ministral-3:8b
 ```
 
 Long runs:
@@ -107,6 +109,38 @@ Python is fine here (the GUI needs the python.org build).
 On a CPU-only machine (`ollama ps` shows `100% CPU`) the schema step can take longer; raise it
 to `3600` there.
 
+## Project lists (one project per line)
+
+To run many projects, give a list file: `--list projects.csv` on the command line, or
+*Import list…* in the GUI. It can be a plain text file with one accession per line, or a CSV
+(e.g. saved from Excel) with up to three columns:
+
+| Column | What | Example |
+|---|---|---|
+| `accession` | ENA project or study accession (required) | `PRJEB47885`, `ERP132204` |
+| `paper` | the published paper: PMCID, PMID or DOI. Empty: search automatically. `none`: use no paper | `PMC9324965`, `35861054`, `10.1111/nph.18115` |
+| `paper_file` | a local PDF / text / JATS XML, for a paper that is not (openly) online yet. Relative paths are relative to the list's folder. Used instead of `paper` | `papers/manuscript.pdf` |
+
+```csv
+accession,paper,paper_file
+PRJEB47885,PMC9324965,
+PRJEB26894,,papers/manuscript_draft.pdf
+PRJEB104117,none,
+PRJEB12345,,
+```
+
+- The header row is optional (without one the columns are taken in this order). Commas,
+  semicolons (Excel in Swedish/European settings) and tabs all work; lines starting with `#`
+  are ignored. See `src/python/examples/projects.csv`.
+- The whole list is checked before anything runs: unknown accession formats, a paper that is
+  not a PMCID/PMID/DOI, missing files and duplicates are all reported at once with their line
+  numbers.
+- Projects run one after another. If one fails (e.g. ENA is down, a wrong accession), the
+  error is reported and the rest still run. At the end, `out/list_summary.tsv` lists each
+  project as `done`, `waiting for review` or `error`, with the path to its results table.
+- Running the same list again resumes: finished projects are reused, not redone.
+- In the GUI, *Save list…* writes the current project list as such a CSV.
+
 ## Desktop app (GUI)
 
 ```bash
@@ -116,7 +150,7 @@ python3 -m ena_agent.gui        # or on Windows: double-click run_gui.bat
 1. **Local LLM**: pick the server and model. It checks the server and lists the installed models.
    - `ollama`: any Ollama model (default `http://localhost:11434`).
    - `openai`: any OpenAI-compatible local server: LM Studio (`http://localhost:1234`), llama.cpp server (`http://localhost:8080`), vLLM, Jan…
-2. **Projects**: add one or more accessions. Each can have a paper:
+2. **Projects**: add one or more accessions, or *Import list…* a CSV (see [Project lists](#project-lists-one-project-per-line)). Each can have a paper:
    - found automatically (open access only);
    - a PMCID/PMID/DOI;
    - a **file** (PDF / text / JATS XML), for paywalled papers you downloaded yourself;
@@ -209,4 +243,9 @@ cells were flagged anyway (noise). Add a project by writing a gold TSV for it.
 
 ## Licence
 
-CC-BY-NC-SA-4.0 (the WIFORCE template's default); see `LICENSE`.
+Free for any non-commercial use (research, teaching, personal use, non-profit organisations);
+not for commercial use.
+
+- **Code** (everything under `src/`): [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/), see `LICENSE`.
+  Copyright 2026 Lizel Potgieter.
+- **Documentation** (READMEs, `doc/`, example files): [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), see `LICENSE-docs`.

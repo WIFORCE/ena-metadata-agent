@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import csv
 import json
 import os
 import queue
@@ -17,10 +18,10 @@ from contextlib import redirect_stderr
 from pathlib import Path
 from tkinter import filedialog, messagebox, scrolledtext, ttk
 
-from . import llm, pipeline
+from . import batch, llm, pipeline
 
 SETTINGS = Path.home() / ".ena_metadata_agent.json"
-ACCESSION = re.compile(r"^(PRJ[EDN][A-Z]\d+|[EDS]RP\d+)$", re.I)
+ACCESSION = batch.ACCESSION
 
 
 class Cancelled(BaseException):
@@ -361,12 +362,13 @@ class App(tk.Tk):
         for col, label, w in (("acc", "Accession", 140), ("paper", "Paper", 420), ("state", "Status", 160)):
             self.tree.heading(col, text=label)
             self.tree.column(col, width=w, anchor="w")
-        self.tree.grid(row=0, column=0, rowspan=4, sticky="nsew", padx=6, pady=6)
+        self.tree.grid(row=0, column=0, rowspan=6, sticky="nsew", padx=6, pady=6)
         self.tree.bind("<Double-1>", lambda e: self.edit_project())
         f.columnconfigure(0, weight=1)
         for i, (label, cmd) in enumerate((("Add…", self.add_project), ("Edit…", self.edit_project),
-                                          ("Remove", self.remove_project))):
-            ttk.Button(f, text=label, command=cmd, width=10).grid(row=i, column=1, padx=6, pady=2, sticky="n")
+                                          ("Remove", self.remove_project), ("Import list…", self.import_list),
+                                          ("Save list…", self.save_list))):
+            ttk.Button(f, text=label, command=cmd, width=12).grid(row=i, column=1, padx=6, pady=2, sticky="n")
         for p in s.get("projects", []):
             self._add_row(p)
 
@@ -505,6 +507,57 @@ class App(tk.Tk):
             del self.projects[i]
             self._rebuild()
             self._save_settings()
+
+    def import_list(self):
+        """Add projects from a CSV/TSV/text list (accession, paper, paper_file)."""
+        f = filedialog.askopenfilename(title="Project list", filetypes=[
+            ("Lists", "*.csv *.tsv *.txt"), ("All files", "*.*")])
+        if not f:
+            return
+        projects, problems = batch.read_list(f)
+        if problems:
+            msg = "\n".join(problems[:15]) + (f"\n… and {len(problems) - 15} more" if len(problems) > 15 else "")
+            if not projects:
+                return messagebox.showerror("Project list", msg)
+            if not messagebox.askyesno("Project list", f"{msg}\n\nAdd the {len(projects)} project(s) "
+                                                       "without problems anyway?"):
+                return
+        known = {p["accession"]: i for i, p in enumerate(self.projects)}
+        added = updated = 0
+        for p in projects:
+            p = {k: v for k, v in p.items() if k != "line"}
+            if p["accession"] in known:  # same project again: take the list's paper setting
+                self.projects[known[p["accession"]]] = p
+                updated += 1
+            else:
+                self.projects.append(p)
+                added += 1
+        self._rebuild()
+        self._save_settings()
+        self._log(f"\nImported {Path(f).name}: {added} added, {updated} updated.\n")
+
+    def save_list(self):
+        """Write the project list as a CSV that 'Import list' (and --list) can read."""
+        if not self.projects:
+            return messagebox.showinfo("Project list", "There are no projects to save.")
+        f = filedialog.asksaveasfilename(title="Save project list", defaultextension=".csv",
+                                         initialfile="projects.csv", filetypes=[("CSV", "*.csv")])
+        if not f:
+            return
+        with open(f, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["accession", "paper", "paper_file"])
+            for p in self.projects:
+                mode = p.get("paper_mode", "auto")
+                if mode == "text":  # pasted Methods are saved where the run reads them from
+                    t = Path(self.out.get()) / p["accession"] / "paper" / "pasted_methods.txt"
+                    t.parent.mkdir(parents=True, exist_ok=True)
+                    t.write_text(p.get("paper_text", ""), encoding="utf-8")
+                    w.writerow([p["accession"], "", str(t)])
+                else:
+                    w.writerow([p["accession"], {"none": "none", "ref": p.get("paper_ref", "")}.get(mode, ""),
+                                p.get("paper_file", "") if mode == "file" else ""])
+        self._log(f"\nSaved {len(self.projects)} project(s) to {f}\n")
 
     def _browse_out(self):
         d = filedialog.askdirectory(title="Output folder", initialdir=self.out.get())

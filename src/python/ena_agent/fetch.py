@@ -35,6 +35,10 @@ def _get(url: str, retries: int = 3) -> str:
             if 400 <= e.code < 500:  # our request is wrong; retrying will not help
                 body = e.read().decode("utf-8", "replace")
                 msg = body.split("<message>")[-1].split("</message>")[0][:300] if "<message>" in body else body[:300]
+                if e.code == 404 and "/xml/" in url:
+                    acc = url.rstrip("/").rsplit("/", 1)[-1]
+                    raise ValueError(f"{acc} was not found at ENA: check the accession "
+                                     "(or it may not be public yet)") from None
                 raise ValueError(f"HTTP {e.code} for {url}: {msg}") from None
             if attempt == retries - 1:
                 raise

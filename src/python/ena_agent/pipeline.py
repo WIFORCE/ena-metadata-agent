@@ -6,16 +6,19 @@
 
 Usage:
     python -m ena_agent.pipeline PRJEB47885 [--model ministral-3:8b] [--out out/] [--no-paper]
+    python -m ena_agent.pipeline --list projects.csv      (one project per line; see README)
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import json
 import sys
+import traceback
 from pathlib import Path
 
-from . import agents, coverage, design, llm, paper, review, vary
+from . import agents, batch, coverage, design, llm, paper, review, vary
 from .fetch import fetch_project
 from .flatten import flatten, load
 
@@ -88,7 +91,11 @@ PAUSED = 3  # main() return value: stopped for the user to review schema.json
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("project")
+    ap.add_argument("project", nargs="?", help="ENA project accession, e.g. PRJEB47885")
+    ap.add_argument("--list", metavar="FILE",
+                    help="run every project in a list: a text file with one accession per line, or a "
+                         "CSV/TSV with columns accession, paper (PMCID/PMID/DOI) and paper_file "
+                         "(local PDF/text). See README")
     ap.add_argument("--model", default="ministral-3:8b")
     ap.add_argument("--schema-model", default=None, help="model for the schema agent (default: --model)")
     ap.add_argument("--out", default="out")
@@ -119,9 +126,71 @@ def main(argv=None) -> int:
         raise RuntimeError(f"Model '{a.model}' is not available on the server. "
                            f"Available: {', '.join(models)}")
 
+    if a.list:
+        if a.project or a.paper:
+            ap.error("--list cannot be combined with a project accession or --paper; put them in the list")
+        return run_list(a)
+    if not a.project:
+        ap.error("give a project accession (e.g. PRJEB47885) or --list FILE")
+    return run(a)
+
+
+def log(m: str) -> None:
+    print(m, file=sys.stderr, flush=True)
+
+
+def run_list(a) -> int:
+    """Run every project in a list file, one after another. A project that fails is reported
+    and the rest still run. Returns 0 if all finished, PAUSED if some wait for schema review,
+    1 if any failed."""
+    projects, problems = batch.read_list(a.list)
+    if problems:
+        raise ValueError(f"Problems in {a.list} (nothing was run):\n  " + "\n  ".join(problems))
+    log(f"[list] {len(projects)} project(s) from {a.list}")
+    results = []
+    for i, p in enumerate(projects, 1):
+        b = copy.copy(a)
+        b.list, b.project = None, p["accession"]
+        b.paper = {"ref": p["paper_ref"], "file": p["paper_file"]}.get(p["paper_mode"])
+        b.no_paper = a.no_paper or p["paper_mode"] == "none"
+        how = {"auto": "paper: search", "ref": f"paper: {p['paper_ref']}", "none": "no paper",
+               "file": f"paper file: {Path(p['paper_file']).name}"}[p["paper_mode"]]
+        log(f"\n=== [{i}/{len(projects)}] {b.project} ({how}) ===")
+        try:
+            rc = run(b)
+            status, note = ("waiting for review", "edit schema.json, then run the list again") \
+                if rc == PAUSED else ("done", "")
+        except (RuntimeError, ValueError, OSError) as ex:
+            status, note = "error", str(ex).splitlines()[0][:300]
+            log(f"[error] {b.project}: {ex}")
+        except Exception as ex:  # unexpected: keep going, but show the details
+            status, note = "error", f"{type(ex).__name__}: {ex}"[:300]
+            log(f"[error] {b.project}:\n{traceback.format_exc()}")
+        results.append((b.project, status, note))
+
+    summary = Path(a.out) / "list_summary.tsv"
+    summary.parent.mkdir(parents=True, exist_ok=True)
+    with summary.open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        w.writerow(["accession", "status", "note", "results_table"])
+        for acc, status, note in results:
+            t = Path(a.out) / acc / f"{acc}_samples.tsv"
+            w.writerow([acc, status, note, str(t) if status == "done" else ""])
+    log(f"\n[list] finished: " + ", ".join(f"{sum(r[1] == s for r in results)} {s}"
+                                             for s in ("done", "waiting for review", "error")
+                                             if any(r[1] == s for r in results)))
+    for acc, status, note in results:
+        log(f"       {acc:14} {status}{': ' + note if note else ''}")
+    log(f"       summary: {summary}")
+    if any(r[1] == "error" for r in results):
+        return 1
+    return PAUSED if any(r[1] != "done" for r in results) else 0
+
+
+def run(a) -> int:
+    """Run one project. `a` holds the parsed command-line options, with a.project set."""
     out = Path(a.out) / a.project
     xml_dir = out / "xml"
-    log = lambda m: print(m, file=sys.stderr, flush=True)
     report: list[str] = [f"Project {a.project}"]
 
     # 1. Fetch -----------------------------------------------------------------------------
@@ -346,4 +415,8 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (RuntimeError, ValueError) as ex:  # expected problems: a message, not a traceback
+        print(f"ERROR: {ex}", file=sys.stderr)
+        sys.exit(1)
